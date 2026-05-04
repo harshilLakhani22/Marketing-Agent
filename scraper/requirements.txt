@@ -1,0 +1,15 @@
+# Marketing HQ Scraper - Python Dependencies
+# These are installed into scraper/venv/ (isolated from main venv)
+
+# Core scraping library
+scrapling[all]>=0.2.0
+
+# Additional utilities
+feedparser>=6.0.0
+requests>=2.28.0
+beautifulsoup4>=4.11.0
+lxml>=4.9.0
+
+# Optional: For advanced parsing
+html5lib>=1.1
+cssselect>=1.2.0

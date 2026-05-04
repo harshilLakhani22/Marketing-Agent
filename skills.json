@@ -1,0 +1,186 @@
+{
+  "name": "marketing-hq",
+  "version": "1.0.0",
+  "description": "13 AI agents working together to run your marketing",
+  "author": "Marketing HQ Team",
+  "skills": [
+    {
+      "name": "jon-snow",
+      "display_name": "🐺 Jon Snow",
+      "role": "Boss",
+      "description": "Coordinates the marketing team and manages workflows",
+      "entry_point": "skills/jon-snow/agent.py",
+      "tools": ["create_task", "check_approvals", "promote_task", "list_pending_tasks"],
+      "requires": ["pocketbase"],
+      "enabled_by_default": true
+    },
+    {
+      "name": "tyrion-lannister",
+      "display_name": "🍷 Tyrion Lannister",
+      "role": "Content Writer",
+      "description": "Creates marketing copy with wit and conversion in mind",
+      "entry_point": "skills/tyrion-lannister/agent.py",
+      "tools": ["write_twitter_thread", "write_blog_post", "write_email", "write_landing_page"],
+      "requires": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "sandor-clegane",
+      "display_name": "🗡️ Sandor Clegane",
+      "role": "Critic",
+      "description": "Provides brutally honest content reviews",
+      "entry_point": "skills/sandor-clegane/agent.py",
+      "tools": ["review_content", "critique_copy"],
+      "requires": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "brienne-tarth",
+      "display_name": "⚔️ Brienne of Tarth",
+      "role": "SEO Guardian",
+      "description": "Ensures content meets SEO standards",
+      "entry_point": "skills/brienne-tarth/agent.py",
+      "tools": ["check_seo", "optimize_content"],
+      "requires": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "arya-stark",
+      "display_name": "⚔️ Arya Stark",
+      "role": "Publisher",
+      "description": "Publishes content to social platforms via Postiz",
+      "entry_point": "skills/arya-stark/agent.py",
+      "tools": ["publish_to_twitter", "publish_to_linkedin", "publish_multi_platform"],
+      "requires": ["postiz"],
+      "enabled_by_default": true
+    },
+    {
+      "name": "varys",
+      "display_name": "🕷️ Varys",
+      "role": "Researcher",
+      "description": "Gathers intelligence on competitors and markets",
+      "entry_point": "skills/varys/agent.py",
+      "tools": ["research_competitors", "analyze_sentiment", "track_trends"],
+      "requires": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "samwell-tarly",
+      "display_name": "📚 Samwell Tarly",
+      "role": "Data Analyst",
+      "description": "Analyzes performance metrics and creates forecasts",
+      "entry_point": "skills/samwell-tarly/agent.py",
+      "tools": ["generate_forecast", "analyze_metrics"],
+      "requires": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "daenerys-targaryen",
+      "display_name": "🐉 Daenerys Targaryen",
+      "role": "Strategist",
+      "description": "Creates campaign strategies and positioning",
+      "entry_point": "skills/daenerys-targaryen/agent.py",
+      "tools": ["create_strategy", "plan_campaign"],
+      "requires": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "bronn",
+      "display_name": "🏹 Bronn",
+      "role": "Growth Hacker",
+      "description": "Creates unconventional growth tactics",
+      "entry_point": "skills/bronn/agent.py",
+      "tools": ["growth_hack_plan", "automation_scripts"],
+      "requires": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "sansa-stark",
+      "display_name": "🦅 Sansa Stark",
+      "role": "Designer",
+      "description": "Creates design briefs and visual concepts",
+      "entry_point": "skills/sansa-stark/agent.py",
+      "tools": ["create_design_brief", "visual_concepts"],
+      "requires": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "melisandre",
+      "display_name": "🔥 Melisandre",
+      "role": "Oracle",
+      "description": "Predicts trends and forecasts what's coming",
+      "entry_point": "skills/melisandre/agent.py",
+      "tools": ["predict_trends", "platform_forecast", "content_format_prediction"],
+      "requires": [],
+      "enabled_by_default": true
+    },
+    {
+      "name": "petyr-baelish",
+      "display_name": "🐍 Petyr Baelish",
+      "role": "Partnerships",
+      "description": "Builds alliances and manages influencer outreach",
+      "entry_point": "skills/petyr-baelish/agent.py",
+      "tools": ["find_partners", "influencer_outreach", "draft_outreach"],
+      "requires": [],
+      "enabled_by_default": true
+    }
+  ],
+  "workflows": [
+    {
+      "name": "content_creation",
+      "description": "Full content creation workflow",
+      "steps": [
+        "jon-snow.create_task",
+        "tyrion-lannister.write_content",
+        "sandor-clegane.review_content",
+        "brienne-tarth.check_seo",
+        "jon-snow.promote_task",
+        "arya-stark.publish_content"
+      ]
+    },
+    {
+      "name": "market_research",
+      "description": "Research and strategy workflow",
+      "steps": [
+        "varys.research_competitors",
+        "samwell-tarly.generate_forecast",
+        "daenerys-targaryen.create_strategy"
+      ]
+    }
+  ],
+  "dependencies": {
+    "pocketbase": {
+      "type": "database",
+      "required": true,
+      "default_url": "http://localhost:8090"
+    },
+    "postiz": {
+      "type": "publishing",
+      "required": false,
+      "default_url": "http://localhost:4200",
+      "note": "Required for Arya/publishing features"
+    }
+  },
+  "environment_variables": [
+    {
+      "name": "POCKETBASE_URL",
+      "description": "PocketBase instance URL",
+      "default": "http://localhost:8090"
+    },
+    {
+      "name": "POSTIZ_URL",
+      "description": "Postiz instance URL",
+      "default": "http://localhost:4200"
+    },
+    {
+      "name": "POSTIZ_API_KEY",
+      "description": "API key for Postiz publishing",
+      "required": false
+    },
+    {
+      "name": "TELEGRAM_BOT_TOKEN",
+      "description": "Telegram bot token for notifications",
+      "required": false
+    }
+  ]
+}
